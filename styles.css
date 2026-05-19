@@ -1,0 +1,742 @@
+/* 
+  ===========================================
+  DESIGN SYSTEM & CSS VARIABLES
+  ===========================================
+  Define colors, spacing, and other design tokens
+  Makes it easy to maintain consistent styling
+*/
+
+:root {
+  /* Colors - Light Mode */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f7f4;
+  --color-bg-tertiary: #f0f0f0;
+  
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-border-strong: rgba(0, 0, 0, 0.2);
+  
+  /* Semantic Colors */
+  --color-accent: #185fa5;
+  --color-accent-bg: #e6f1fb;
+  --color-success: #3b6d11;
+  --color-success-bg: #eaf3de;
+  --color-danger: #a32d2d;
+  --color-danger-bg: #fcebeb;
+  --color-warning: #854f0b;
+  --color-warning-bg: #faeeda;
+  
+  /* Priority Colors */
+  --color-priority-high: var(--color-danger);
+  --color-priority-high-bg: var(--color-danger-bg);
+  --color-priority-medium: var(--color-warning);
+  --color-priority-medium-bg: var(--color-warning-bg);
+  --color-priority-low: var(--color-accent);
+  --color-priority-low-bg: var(--color-accent-bg);
+  
+  /* Spacing Scale (4px base) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark Mode Override */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: #1a1a1a;
+    --color-bg-secondary: #242424;
+    --color-bg-tertiary: #2d2d2d;
+    
+    --color-text-primary: #e8e8e8;
+    --color-text-secondary: #a0a0a0;
+    --color-text-tertiary: #666666;
+    
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-border-strong: rgba(255, 255, 255, 0.2);
+    
+    --color-accent: #b5d4f4;
+    --color-accent-bg: #0c447c;
+    --color-success: #c0dd97;
+    --color-success-bg: #27500a;
+    --color-danger: #f7c1c1;
+    --color-danger-bg: #791f1f;
+    --color-warning: #fac775;
+    --color-warning-bg: #633806;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* 
+  ===========================================
+  GLOBAL RESET & BASE STYLES
+  ===========================================
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 
+  ===========================================
+  MAIN LAYOUT
+  ===========================================
+  Grid layout: Header + 3 main sections
+*/
+
+.app-container {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  height: 100vh;
+  padding: var(--space-md);
+  gap: var(--space-md);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* 
+  ===========================================
+  HEADER
+  ===========================================
+*/
+
+.app-header {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+/* Sync status indicator */
+.sync-status {
+  font-size: 12px;
+  color: var(--color-success);
+}
+
+.sync-status.offline {
+  color: var(--color-text-tertiary);
+}
+
+.sync-status.syncing {
+  color: var(--color-warning);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* 
+  ===========================================
+  CALENDAR SECTION
+  ===========================================
+*/
+
+.calendar-section {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  overflow-y: auto;
+  max-height: 40vh;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  font-size: 14px;
+}
+
+/* Time-slot based calendar view */
+.calendar-view {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.time-slot {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  min-height: 60px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.time-slot:last-child {
+  border-bottom: none;
+}
+
+.time-label {
+  padding: var(--space-sm);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  text-align: right;
+  padding-right: var(--space-md);
+}
+
+.time-content {
+  padding: var(--space-xs);
+  position: relative;
+}
+
+/* Events that appear in calendar */
+.calendar-event {
+  background: var(--color-accent-bg);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.calendar-event:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.calendar-event-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-accent);
+  margin-bottom: 2px;
+}
+
+.calendar-event-time {
+  font-size: 11px;
+  color: var(--color-accent);
+  opacity: 0.8;
+}
+
+.calendar-event.in-progress {
+  background: var(--color-warning-bg);
+  border-left-color: var(--color-warning);
+}
+
+.calendar-event.in-progress .calendar-event-title,
+.calendar-event.in-progress .calendar-event-time {
+  color: var(--color-warning);
+}
+
+.calendar-event.done {
+  background: var(--color-success-bg);
+  border-left-color: var(--color-success);
+  opacity: 0.6;
+}
+
+.calendar-event.done .calendar-event-title,
+.calendar-event.done .calendar-event-time {
+  color: var(--color-success);
+  text-decoration: line-through;
+}
+
+/* 
+  ===========================================
+  KANBAN BOARD SECTION
+  ===========================================
+*/
+
+.kanban-section {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  overflow-y: auto;
+  max-height: 45vh;
+}
+
+.task-stats {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+.task-stats span {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+/* Individual kanban column */
+.kanban-column {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  min-height: 200px;
+}
+
+.column-header {
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.column-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.column-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 150px;
+}
+
+/* Drag-over state */
+.column-content.drag-over {
+  background: var(--color-accent-bg);
+  border-radius: var(--radius-sm);
+}
+
+/* Individual task card */
+.task-card {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  cursor: grab;
+  transition: all var(--transition-fast);
+}
+
+.task-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card.dragging {
+  opacity: 0.5;
+}
+
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.task-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.task-card-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.task-card-meta {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* Priority badge */
+.priority-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.priority-badge.high {
+  background: var(--color-priority-high-bg);
+  color: var(--color-priority-high);
+}
+
+.priority-badge.medium {
+  background: var(--color-priority-medium-bg);
+  color: var(--color-priority-medium);
+}
+
+.priority-badge.low {
+  background: var(--color-priority-low-bg);
+  color: var(--color-priority-low);
+}
+
+/* Task time info */
+.task-time {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* 
+  ===========================================
+  CHAT SECTION (Friday AI)
+  ===========================================
+*/
+
+.chat-section {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-height: 300px;
+}
+
+.llm-status {
+  font-size: 12px;
+  padding: 4px 12px;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-radius: var(--radius-sm);
+}
+
+.llm-status.disconnected {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.llm-status.thinking {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Chat messages container */
+.chat-messages {
+  overflow-y: auto;
+  padding: var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Individual message */
+.message {
+  display: flex;
+  gap: var(--space-md);
+  max-width: 80%;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message.assistant {
+  align-self: flex-start;
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  background: var(--color-bg-secondary);
+}
+
+.message-content {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.message.user .message-content {
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+.message-content p {
+  margin-bottom: var(--space-sm);
+}
+
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.message-hint {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  font-style: italic;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: var(--space-sm) 0;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-tertiary);
+  animation: bounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Chat input area */
+.chat-input-area {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-end;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.chat-input {
+  flex: 1;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  resize: none;
+  max-height: 100px;
+  transition: border-color var(--transition-fast);
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* 
+  ===========================================
+  BUTTONS
+  ===========================================
+*/
+
+.btn-send {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-send:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-send:active {
+  transform: translateY(0);
+}
+
+.btn-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  font-size: 16px;
+  transition: all var(--transition-fast);
+}
+
+.btn-icon:hover {
+  background: var(--color-bg-secondary);
+}
+
+.btn-text {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  padding: var(--space-xs) var(--space-sm);
+  transition: color var(--transition-fast);
+}
+
+.btn-text:hover {
+  color: var(--color-text-primary);
+}
+
+.btn-small {
+  background: transparent;
+  border: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.btn-small:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+/* 
+  ===========================================
+  UTILITY CLASSES
+  ===========================================
+*/
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 
+  ===========================================
+  RESPONSIVE DESIGN
+  ===========================================
+*/
+
+@media (max-width: 1024px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+  
+  .app-container {
+    grid-template-rows: auto auto auto auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: var(--space-sm);
+    gap: var(--space-sm);
+  }
+  
+  .calendar-section,
+  .kanban-section,
+  .chat-section {
+    padding: var(--space-md);
+  }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="description" content="Personal task and calendar assistant with AI">
+  
+  <!-- PWA Configuration -->
+  <link rel="manifest" href="manifest.json">
+  
+  <title>Friday - Your Personal Assistant</title>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 
+    MAIN CONTAINER
+    Uses CSS Grid to create 3-section layout:
+    - Top: Calendar view (read-only schedule)
+    - Middle: Kanban board (task management)
+    - Bottom: Chat interface (Friday AI)
+  -->
+  <div class="app-container">
+    
+    <!-- HEADER SECTION -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1>📅 Friday</h1>
+        <div class="header-actions">
+          <!-- Shows sync status (online/offline) -->
+          <span id="syncStatus" class="sync-status">●</span>
+          <!-- Manual sync button for when auto-sync fails -->
+          <button id="syncButton" class="btn-icon" title="Sync now">↻</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 
+      CALENDAR VIEW SECTION
+      Shows time-based schedule (like Google Calendar)
+      Read-only - tasks appear here when scheduled
+    -->
+    <section class="calendar-section">
+      <div class="section-header">
+        <h2>Today's Schedule</h2>
+        <div class="calendar-nav">
+          <!-- Date navigation (future feature) -->
+          <button class="btn-text" id="prevDay">← Prev</button>
+          <span id="currentDate">Loading...</span>
+          <button class="btn-text" id="nextDay">Next →</button>
+        </div>
+      </div>
+      
+      <!-- 
+        Time slots container (8am - 8pm)
+        Each slot represents 1 hour
+        Tasks with startTime will appear in their time slot
+      -->
+      <div id="calendarView" class="calendar-view">
+        <!-- Generated dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 
+      KANBAN BOARD SECTION
+      3 columns: Backlog, In Progress, Done
+      Tasks can be dragged between columns
+      OR moved via Friday chat commands
+    -->
+    <section class="kanban-section">
+      <div class="section-header">
+        <h2>Tasks</h2>
+        <!-- Quick stats -->
+        <div class="task-stats">
+          <span id="backlogCount">0</span> backlog · 
+          <span id="progressCount">0</span> in progress · 
+          <span id="doneCount">0</span> done
+        </div>
+      </div>
+
+      <div class="kanban-board">
+        <!-- BACKLOG COLUMN -->
+        <div class="kanban-column" data-status="backlog">
+          <div class="column-header">
+            <h3>📋 Backlog</h3>
+          </div>
+          <div class="column-content" id="backlogColumn" data-column="backlog">
+            <!-- Tasks dynamically added here -->
+          </div>
+        </div>
+
+        <!-- IN PROGRESS COLUMN -->
+        <div class="kanban-column" data-status="in_progress">
+          <div class="column-header">
+            <h3>🔨 In Progress</h3>
+          </div>
+          <div class="column-content" id="progressColumn" data-column="in_progress">
+            <!-- Tasks dynamically added here -->
+          </div>
+        </div>
+
+        <!-- DONE COLUMN -->
+        <div class="kanban-column" data-status="done">
+          <div class="column-header">
+            <h3>✅ Done</h3>
+          </div>
+          <div class="column-content" id="doneColumn" data-column="done">
+            <!-- Tasks dynamically added here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 
+      CHAT INTERFACE SECTION
+      Talk to Friday (local LLM)
+      Commands like: "start pitch deck", "done with venue call"
+    -->
+    <section class="chat-section">
+      <div class="section-header">
+        <h2>Friday Assistant</h2>
+        <!-- LLM status indicator -->
+        <span id="llmStatus" class="llm-status">⚡ Ready</span>
+      </div>
+
+      <!-- 
+        Chat messages container
+        Auto-scrolls to bottom on new message
+      -->
+      <div id="chatMessages" class="chat-messages">
+        <!-- Welcome message -->
+        <div class="message assistant">
+          <div class="message-avatar">🤖</div>
+          <div class="message-content">
+            <p>Hey boss! I'm Friday, your personal assistant. Tell me what you need and I'll handle it.</p>
+            <p class="message-hint">Try: "add task: finish pitch deck" or "start working on budget review"</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 
+        Chat input area
+        User types commands here
+      -->
+      <div class="chat-input-area">
+        <textarea 
+          id="chatInput" 
+          class="chat-input" 
+          placeholder="Tell Friday what you need..."
+          rows="1"
+        ></textarea>
+        <button id="sendButton" class="btn-send">
+          Send
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 
+    JAVASCRIPT MODULES
+    Loaded in order of dependency
+  -->
+  <!-- Core utilities and data management -->
+  <script src="js/storage.js"></script>
+  
+  <!-- Task management (CRUD operations) -->
+  <script src="js/tasks.js"></script>
+  
+  <!-- UI rendering for calendar and kanban -->
+  <script src="js/ui.js"></script>
+  
+  <!-- Drag and drop functionality -->
+  <script src="js/drag-drop.js"></script>
+  
+  <!-- Friday AI integration (local LLM) -->
+  <script src="js/friday.js"></script>
+  
+  <!-- Sync between devices -->
+  <script src="js/sync.js"></script>
+  
+  <!-- Main app initialization -->
+  <script src="js/app.js"></script>
+</body>
+</html>
